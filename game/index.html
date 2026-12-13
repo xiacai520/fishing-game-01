@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideledger — a fishing game of four waters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Tideledger</h1>
+        <p id="place-line">Mistmere Pond</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat" title="Coins">
+        <span class="stat-icon coin"></span>
+        <strong id="hud-coins">0</strong>
+      </div>
+      <div class="stat level-stat" title="Angler level">
+        <span id="hud-level">Lv 1</span>
+        <span class="xp-track"><span id="hud-xp"></span></span>
+      </div>
+      <div class="stat" title="Time and weather">
+        <strong id="hud-clock">07:00</strong>
+        <span id="hud-weather">Clear</span>
+      </div>
+      <div class="stat" title="Day">
+        <span>Day</span><strong id="hud-day">1</strong>
+      </div>
+    </div>
+    <nav class="hud-buttons">
+      <button id="btn-shop" type="button">Shop <kbd>B</kbd></button>
+      <button id="btn-journal" type="button">Journal <kbd>J</kbd></button>
+      <button id="btn-help" type="button">Help <kbd>H</kbd></button>
+      <button id="btn-mute" type="button" aria-label="Toggle sound">Sound on</button>
+    </nav>
+  </header>
+
+  <div id="quest-card" aria-label="Today's goals"></div>
+
+  <div id="catch-card" class="hidden" role="status"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <aside id="panel" class="hidden" aria-label="Panel">
+    <div class="panel-head">
+      <h2 id="panel-title">Shop</h2>
+      <button id="panel-close" type="button" aria-label="Close panel">×</button>
+    </div>
+    <div id="panel-body"></div>
+  </aside>
+
+  <footer id="bottombar">
+    <div id="location-tabs" role="tablist" aria-label="Fishing locations"></div>
+    <div id="tackle-line">
+      <span id="rod-line"></span>
+      <span id="bait-tabs" aria-label="Bait"></span>
+    </div>
+    <div id="creel-line">
+      <span id="creel-summary">Creel empty</span>
+      <button id="btn-sell" type="button">Sell creel</button>
+    </div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
